@@ -140,7 +140,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-[1250px]">
+                <div class="flex items-center gap-[650px]">
                     <h3 class="text-xl font-bold">Total</h3>
                     <h3 class="text-2xl font-bold">Rp {{ number_format($total, 0, ',', '.') }}</h3>
                 </div>

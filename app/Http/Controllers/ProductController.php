@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use App\Models\Expenditure; // Pastikan ini ada biar ga error "Undefined type"
 
 class ProductController extends Controller
 {
@@ -49,7 +50,7 @@ class ProductController extends Controller
         ));
     }
 
-    // --- FITUR BARU: HALAMAN LIST PRODUK (Dipindah ke dalam Class) ---
+    // --- FITUR BARU: HALAMAN LIST PRODUK ---
     public function products(Request $request)
     {
         // 1. Fitur Pencarian (Search)
@@ -66,20 +67,41 @@ class ProductController extends Controller
 
     // --- FITUR TAMBAHAN: CRUD PRODUK (Simpan, Update, Hapus) ---
     
+    // UPDATE: Fungsi Store yang sudah digabung dengan Pencatatan Pengeluaran
     public function store(Request $request)
     {
-        // Validasi input
+        // 1. Validasi
         $request->validate([
             'nama_barang' => 'required',
-            'harga_beli' => 'required|numeric',
-            'harga_jual' => 'required|numeric',
-            'stok' => 'required|numeric',
-            'kategori' => 'required',
+            'kategori'    => 'required',
+            'harga_beli'  => 'required|integer', // Pakai integer/numeric biar aman
+            'harga_jual'  => 'required|integer',
+            'stok'        => 'required|integer',
         ]);
 
-        Product::create($request->all());
+        // 2. Simpan Produk Baru
+        $product = Product::create([
+            'nama_barang' => $request->nama_barang,
+            'kategori'    => $request->kategori,
+            'harga_beli'  => $request->harga_beli,
+            'harga_jual'  => $request->harga_jual,
+            'stok'        => $request->stok,
+        ]);
 
-        return redirect()->back()->with('success', 'Barang berhasil ditambahkan!');
+        // --- BAGIAN BARU: CATAT SEBAGAI PENGELUARAN (MODAL AWAL) ---
+        // Hitung total modal: Harga Beli x Stok Awal
+        $totalModal = $request->harga_beli * $request->stok;
+
+        if(class_exists(\App\Models\Expenditure::class)) {
+            \App\Models\Expenditure::create([
+                'description'  => 'Modal Awal Produk Baru: ' . $product->nama_barang,
+                'amount'       => $totalModal, // Ini otomatis masuk ke Laporan Pengeluaran
+                'expense_date' => now(),
+            ]);
+        }
+        // ------------------------------------------------------------
+
+        return redirect()->route('admin.products')->with('success', 'Produk berhasil ditambahkan!');
     }
 
     public function update(Request $request, $id)
@@ -157,5 +179,34 @@ class ProductController extends Controller
         ]);
         return redirect()->back()->with('success', 'Data produk berhasil diubah!');
     }
-} 
-// <-- Kurung kurawal penutup Class ada di SINI
+
+    // --- FITUR QUICK RESTOCK (TAMBAH STOK CEPAT + CATAT PENGELUARAN) ---
+    public function addStock(Request $request)
+    {
+        // 1. Validasi
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'qty'        => 'required|integer|min:1',
+            'total_beli' => 'required|integer|min:0',
+        ]);
+
+        // 2. Cari Produk & Update Stok
+        $product = Product::find($request->product_id);
+        
+        // Pakai 'stok' bukan 'stock'
+        $product->stok += $request->qty; 
+        $product->save();
+
+        // 3. Catat Pengeluaran
+        if(class_exists(\App\Models\Expenditure::class)) {
+            \App\Models\Expenditure::create([
+                // Pakai 'nama_barang' bukan 'name'
+                'description'  => 'Restock: ' . $product->nama_barang . ' (' . $request->qty . ' pcs)',
+                'amount'       => $request->total_beli,
+                'expense_date' => now(),
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Stok berhasil ditambahkan & Pengeluaran tercatat!');
+    }
+}

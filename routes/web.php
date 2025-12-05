@@ -47,6 +47,7 @@ Route::middleware(['auth'])->group(function () {
 
     // --- KHUSUS PEMILIK ---
     Route::get('/pemilik/dashboard', [TransactionController::class, 'ownerDashboard'])->name('pemilik.dashboard');
+    Route::post('/admin/product/add-stock', [ProductController::class, 'addStock'])->name('admin.product.addStock');
     
     // Redirect sementara biar kalau akses /pemilik/laporan tetap aman
     Route::get('/pemilik/laporan', [TransactionController::class, 'ownerReport'])->name('pemilik.laporan');

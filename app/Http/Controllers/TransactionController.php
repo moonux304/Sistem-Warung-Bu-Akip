@@ -7,7 +7,9 @@ use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Expenditure;
 use Carbon\Carbon;
+ 
 
 class TransactionController extends Controller
 {
@@ -233,18 +235,46 @@ public function addToCart(Request $request, $id)
         ));
     }
 
-    // --- FITUR OWNER: LAPORAN KEUANGAN ---
+    // --- FITUR OWNER: LAPORAN KEUANGAN (FIXED FINAL) ---
     public function ownerReport(Request $request)
     {
-        // 1. Filter Tanggal (Default Hari Ini)
-        $date = $request->input('date', date('Y-m-d'));
+        // 1. Ambil Tanggal dari Filter (Default: Hari ini sampai Hari ini)
+        $startDate = $request->input('start_date', Carbon::today()->toDateString());
+        $endDate = $request->input('end_date', Carbon::today()->toDateString());
 
-        // 2. Ambil Transaksi pada Tanggal Tersebut
-        $transactions = Transaction::whereDate('tanggal', $date)
-                        ->with('details.product') // Load detail barang untuk hitung modal
+        // 2. Hitung Total Omzet (Pemasukan)
+        // PERBAIKAN: Menggunakan nama kolom 'tanggal' dan 'total_bayar' sesuai database kamu
+        $totalOmzet = Transaction::whereDate('tanggal', '>=', $startDate)
+                        ->whereDate('tanggal', '<=', $endDate)
+                        ->sum('total_bayar');
+
+        // 3. Hitung Total Pengeluaran (Restock, dll)
+        // Pastikan tabel expenditures kolomnya 'expense_date' dan 'amount'
+        // Jika tabel expenditures belum ada, jalankan 'php artisan migrate'
+        $totalPengeluaran = 0;
+        if(class_exists(Expenditure::class)) {
+             $totalPengeluaran = Expenditure::whereDate('expense_date', '>=', $startDate)
+                            ->whereDate('expense_date', '<=', $endDate)
+                            ->sum('amount');
+        }
+
+        // 4. Hitung Laba Bersih (Cash Flow: Masuk - Keluar)
+        $totalLabaBersih = $totalOmzet - $totalPengeluaran;
+
+        // 5. Ambil Data Transaksi untuk Tabel Rincian
+        $transactions = Transaction::whereDate('tanggal', '>=', $startDate)
+                        ->whereDate('tanggal', '<=', $endDate)
+                        ->with('details.product')
                         ->latest()
                         ->paginate(10);
 
-        return view('pemilik.laporan', compact('transactions', 'date'));
+        return view('pemilik.laporan', compact(
+            'transactions',
+            'startDate', 
+            'endDate', 
+            'totalOmzet', 
+            'totalPengeluaran', 
+            'totalLabaBersih'
+        ));
     }
 }
