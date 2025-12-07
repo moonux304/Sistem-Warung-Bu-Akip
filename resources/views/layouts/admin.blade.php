@@ -37,19 +37,19 @@
                 </a>
                 
                 @php $isProduk = request()->routeIs('admin.products') || request()->routeIs('product.*'); @endphp
-                <div>
-                    <div onclick="toggleDropdown('produk-menu', 'produk-arrow', this)" 
-                         class="flex items-center gap-4 px-4 py-3 rounded-xl cursor-pointer transition select-none group {{ $isProduk ? 'bg-orange-500 shadow-md' : 'hover:bg-white/10' }}">
+                <a href="{{ route('admin.products') }}" 
+                    class="flex items-center gap-4 px-4 py-3 rounded-xl transition select-none 
+                            {{-- LOGIKA ACTIVE STATE --}}
+                            {{ $isProduk ? 'bg-orange-500 shadow-md text-white' : 'hover:bg-white/10 text-green-100' }}">
+                        
+                        {{-- Ikon Produk --}}
                         <i class="fa-solid fa-box text-lg w-6"></i> 
+                        
+                        {{-- Teks Menu --}}
                         <span class="font-medium flex-1">Produk</span>
-                        <i id="produk-arrow" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 {{ $isProduk ? 'rotate-180' : '' }}"></i>
-                    </div>
-                    <div id="produk-menu" class="{{ $isProduk ? '' : 'hidden' }} mt-2 ml-2 bg-[#FFF8C9] rounded-xl overflow-hidden shadow-inner">
-                        <a href="{{ route('admin.products') }}" class="block px-6 py-3 text-[#1e4620] font-bold text-sm hover:bg-yellow-200 {{ request()->routeIs('admin.products') ? 'bg-yellow-200' : '' }}">Semua produk</a>
-                        <a href="{{ route('admin.products') }}" class="block px-6 py-3 text-[#1e4620] font-bold text-sm hover:bg-yellow-200">Tambahkan produk</a>
-                        <a href="#" class="block px-6 py-3 text-[#1e4620] font-bold text-sm hover:bg-yellow-200">Manajemen stok</a>
-                    </div>
-                </div>
+                        
+                        {{-- Dropdown arrow telah dihapus di sini --}}
+                </a>
                 
                 @php $isLaporan = request()->routeIs('admin.reports.*'); @endphp
                 <div>
@@ -65,9 +65,9 @@
                     </div>
                 </div>
                 
-                <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/10 transition opacity-90">
+                <!-- <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/10 transition opacity-90">
                     <i class="fa-solid fa-gear text-lg w-6"></i> <span class="font-medium">Pengaturan</span>
-                </a>
+                </a> -->
             </nav>
         </div>
 

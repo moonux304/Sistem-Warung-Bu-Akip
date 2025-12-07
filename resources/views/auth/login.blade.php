@@ -25,26 +25,26 @@
         <div class="absolute bottom-20 right-20 w-32 h-32 bg-green-200 rounded-full opacity-50 blur-sm"></div>
         <div class="absolute top-1/2 left-20 w-16 h-16 bg-green-300 rounded-full opacity-30"></div>
         
-        <div class="absolute w-[400px] h-[400px] bg-green-100 rounded-[3rem] rotate-12 z-0"></div>
+        <div class="absolute rounded-[3rem] rotate-12 z-0"></div>
 
         <div class="z-10 relative">
-            <img src="https://img.freepik.com/free-vector/cashier-concept-illustration_114360-2646.jpg?w=740" 
+            <img src="{{ asset('elemenlogin1.png') }}" 
                  alt="Ilustrasi Kasir" 
-                 class="w-96 h-auto mix-blend-multiply object-contain">
+                 class="w-[700px] h-auto mix-blend-multiply object-contain">
         </div>
     </div>
-
-    <div class="w-full md:w-1/2 bg-gradient-to-br from-green-700 to-green-900 custom-shape flex flex-col justify-center items-center text-white relative shadow-2xl">
-        
+    <div class="w-full md:w-1/2 
+    bg-[linear-gradient(150deg,rgba(22,97,14,1)_0%,rgba(22,97,14,0.84)_60%,rgba(255,244,164,1)_100%)]
+    flex flex-col justify-center items-center text-white relative shadow-2xl overflow-hidden">
+    
         <div class="absolute top-0 right-0 w-40 h-40 bg-white opacity-5 rounded-full -mr-10 -mt-10"></div>
         <div class="absolute bottom-10 left-10 w-20 h-20 bg-white opacity-5 rounded-full"></div>
 
         <div class="w-full max-w-md px-8 z-10 flex flex-col items-center">
             
-            <div class="bg-orange-500 w-24 h-24 rounded-full flex items-center justify-center mb-4 shadow-lg border-4 border-orange-400">
-                <i class="fa-solid fa-cart-shopping text-4xl text-white"></i>
-                <span class="absolute text-white font-bold text-sm mt-1 ml-1" style="transform: translate(10px, -10px);">B</span>
-            </div>
+            <img src="{{ asset('LOGO1.png') }}" 
+                alt="Logo Warung" 
+                class="w-[160px] h-[160px] object-contain mb-4 drop-shadow-lg">
 
             <h1 class="text-3xl font-bold mb-1">Selamat datang!</h1>
             <p class="text-green-100 mb-8 font-light">Warung Bu Akip</p>

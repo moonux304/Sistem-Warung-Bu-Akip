@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\ProductController;
-
+use App\Http\Controllers\ReportController; 
 
 // 1. Halaman Awal & Login
 Route::get('/', function () {
@@ -48,6 +48,9 @@ Route::middleware(['auth'])->group(function () {
     // --- KHUSUS PEMILIK ---
     Route::get('/pemilik/dashboard', [TransactionController::class, 'ownerDashboard'])->name('pemilik.dashboard');
     Route::post('/admin/product/add-stock', [ProductController::class, 'addStock'])->name('admin.product.addStock');
+
+    Route::get('/laporan/unduh-excel', [ReportController::class, 'downloadReport'])->name('pemilik.download.excel');
+    Route::get('/laporan/unduh-pdf', [ReportController::class, 'downloadReportPdf'])->name('pemilik.download.pdf');
     
     // Redirect sementara biar kalau akses /pemilik/laporan tetap aman
     Route::get('/pemilik/laporan', [TransactionController::class, 'ownerReport'])->name('pemilik.laporan');

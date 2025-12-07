@@ -70,14 +70,14 @@
                                 <i class="fa-solid fa-circle-plus text-xl"></i>
                             </button>
 
-                            {{-- Tombol Hapus --}}
+                            <!-- {{-- Tombol Hapus --}}
                             <form action="{{ route('product.destroy', $product->id) }}" method="POST" onsubmit="return confirm('Hapus barang ini?');" class="inline-block">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-gray-400 hover:text-red-600 transition" title="Hapus Produk">
                                     <i class="fa-solid fa-trash-can text-lg"></i>
                                 </button>
-                            </form>
+                            </form> -->
                         </td>
                     </tr>
                     @empty

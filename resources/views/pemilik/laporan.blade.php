@@ -89,9 +89,32 @@
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100 mt-6">
         <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
             <h3 class="font-bold text-gray-700">Rincian Transaksi Penjualan</h3>
-            <button class="bg-green-100 hover:bg-green-200 text-green-700 text-sm px-4 py-2 rounded-lg transition font-medium">
-                <i class="fa-solid fa-file-excel mr-2"></i> Unduh Excel
-            </button>
+            {{-- DROPDOWN UNDUH --}}
+            <div class="relative inline-block text-left" id="downloadContainer">
+                <button type="button" onclick="toggleDownloadMenu()" 
+                    class="bg-[#1e4620] hover:bg-green-800 text-white px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition" 
+                    aria-expanded="false">
+                    <i class="fa-solid fa-cloud-arrow-down mr-2"></i> Unduh
+                    <i class="fa-solid fa-chevron-down text-xs ml-1"></i>
+                </button>
+
+                {{-- MENU OPSI TERSEMBUNYI --}}
+                <div id="downloadMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-100 z-30 py-1">
+                    
+                    {{-- Opsi 1: Excel --}}
+                    <a href="{{ route('pemilik.download.excel', ['start_date' => $startDate, 'end_date' => $endDate]) }}" 
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 font-medium">
+                        <i class="fa-solid fa-file-excel mr-2 text-green-600"></i> Unduh Excel
+                    </a>
+                    
+                    {{-- Opsi 2: PDF --}}
+                    <a href="{{ route('pemilik.download.pdf', ['start_date' => $startDate, 'end_date' => $endDate]) }}" 
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 font-medium">
+                        <i class="fa-solid fa-file-pdf mr-2 text-red-600"></i> Unduh PDF
+                    </a>
+                    
+                </div>
+            </div>
         </div>
         
         <div class="overflow-x-auto">
@@ -162,4 +185,20 @@
     </div>
 
 </div>
+
+<script>
+    // Fungsi untuk menampilkan/menyembunyikan menu dropdown
+    function toggleDownloadMenu() {
+        document.getElementById('downloadMenu').classList.toggle('hidden');
+    }
+
+    // Menutup menu jika user klik di luar area menu
+    document.addEventListener('click', function(event) {
+        const container = document.getElementById('downloadContainer');
+        if (container && !container.contains(event.target)) {
+            document.getElementById('downloadMenu').classList.add('hidden');
+        }
+    });
+</script>
+
 @endsection

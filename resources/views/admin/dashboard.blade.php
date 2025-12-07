@@ -14,7 +14,9 @@
                     <h1 class="text-3xl font-bold text-green-900 mb-2">{{ strtoupper(Auth::user()->name) }}</h1>
                     <p class="text-green-800 text-sm opacity-80">{{ \Carbon\Carbon::parse($date)->translatedFormat('d F Y') }}</p>
                 </div>
-                <div class="h-full w-48 absolute right-0 top-0 bg-yellow-300 rounded-l-full opacity-50"></div>
+                <div class="h-full w-48 absolute right-0 top-0">
+                    <img src="{{ asset('elemen1.png') }}" class="w-full h-full object-cover"  alt="">
+                </div>
             </div>
 
             {{-- STATS GRID --}}

@@ -2,23 +2,22 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User; 
+use App\Models\TransactionDetail; 
 
 class Transaction extends Model
 {
-    use HasFactory;
     protected $guarded = ['id'];
+    protected $dates = ['tanggal']; 
 
-    // Relasi: Transaksi dibuat oleh satu User (Kasir)
-    public function user()
+    public function user() // Digunakan oleh Laporan Excel (Kasir)
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relasi: Transaksi punya banyak detail barang
-    public function details()
+    public function details() // Digunakan oleh Laporan Rincian
     {
-        return $this->hasMany(TransactionDetail::class);
+        return $this->hasMany(TransactionDetail::class, 'transaction_id');
     }
 }

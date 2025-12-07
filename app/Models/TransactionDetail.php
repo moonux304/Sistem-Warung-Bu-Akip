@@ -2,17 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Product; 
 
 class TransactionDetail extends Model
 {
-    use HasFactory;
     protected $guarded = ['id'];
 
-    // Relasi: Detail transaksi merujuk ke satu Produk
-    public function product()
+    public function product() // Digunakan untuk mencari harga modal
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class, 'product_id');
     }
 }

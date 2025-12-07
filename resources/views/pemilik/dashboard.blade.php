@@ -43,9 +43,9 @@
     <div class="mb-8">
         <div class="flex justify-between items-end mb-4">
             <h3 class="font-bold text-gray-700">Laporan penjualan</h3>
-            <button class="bg-[#1e4620] hover:bg-green-800 text-white px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition">
+            <!-- <button class="bg-[#1e4620] hover:bg-green-800 text-white px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition">
                 <i class="fa-solid fa-cloud-arrow-down"></i> Unduh
-            </button>
+            </button> -->
         </div>
 
         <div class="border rounded-xl overflow-hidden shadow-sm">
