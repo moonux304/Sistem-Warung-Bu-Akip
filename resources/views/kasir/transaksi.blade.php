@@ -32,7 +32,7 @@
                     <i class="fa-solid fa-border-all"></i> Dashboard
                 </a>
                 <a href="#" class="flex items-center gap-3 text-green-100 px-4 py-3 rounded-xl hover:bg-white/10 transition">
-                    <i class="fa-solid fa-gear"></i> Settings
+                    <!-- <i class="fa-solid fa-gear"></i> Settings -->
                 </a>
             </nav>
         </div>

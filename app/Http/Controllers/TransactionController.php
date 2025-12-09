@@ -238,35 +238,32 @@ public function addToCart(Request $request, $id)
     // --- FITUR OWNER: LAPORAN KEUANGAN (FIXED FINAL) ---
     public function ownerReport(Request $request)
     {
-        // 1. Ambil Tanggal dari Filter (Default: Hari ini sampai Hari ini)
+        // 1. Ambil Tanggal Filter
         $startDate = $request->input('start_date', Carbon::today()->toDateString());
         $endDate = $request->input('end_date', Carbon::today()->toDateString());
 
         // 2. Hitung Total Omzet (Pemasukan)
-        // PERBAIKAN: Menggunakan nama kolom 'tanggal' dan 'total_bayar' sesuai database kamu
         $totalOmzet = Transaction::whereDate('tanggal', '>=', $startDate)
-                        ->whereDate('tanggal', '<=', $endDate)
-                        ->sum('total_bayar');
+                                ->whereDate('tanggal', '<=', $endDate)
+                                ->sum('total_bayar');
 
-        // 3. Hitung Total Pengeluaran (Restock, dll)
-        // Pastikan tabel expenditures kolomnya 'expense_date' dan 'amount'
-        // Jika tabel expenditures belum ada, jalankan 'php artisan migrate'
+        // 3. Hitung Total Pengeluaran (Tetap pakai tabel Expenditure untuk Card Merah)
         $totalPengeluaran = 0;
         if(class_exists(Expenditure::class)) {
              $totalPengeluaran = Expenditure::whereDate('expense_date', '>=', $startDate)
-                            ->whereDate('expense_date', '<=', $endDate)
-                            ->sum('amount');
+                                            ->whereDate('expense_date', '<=', $endDate)
+                                            ->sum('amount');
         }
 
-        // 4. Hitung Laba Bersih (Cash Flow: Masuk - Keluar)
+        // 4. Hitung Laba Bersih (Logic Card Biru Tetap Lama)
         $totalLabaBersih = $totalOmzet - $totalPengeluaran;
 
-        // 5. Ambil Data Transaksi untuk Tabel Rincian
+        // 5. Ambil Data Transaksi untuk Tabel
         $transactions = Transaction::whereDate('tanggal', '>=', $startDate)
-                        ->whereDate('tanggal', '<=', $endDate)
-                        ->with('details.product')
-                        ->latest()
-                        ->paginate(10);
+                                ->whereDate('tanggal', '<=', $endDate)
+                                ->with('details.product') // <--- WAJIB: Supaya bisa ambil 'harga_beli'
+                                ->latest()
+                                ->paginate(10);
 
         return view('pemilik.laporan', compact(
             'transactions',

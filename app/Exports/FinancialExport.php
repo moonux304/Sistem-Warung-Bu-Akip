@@ -13,14 +13,12 @@ class FinancialExport implements FromCollection, WithHeadings, ShouldAutoSize
     protected $startDate;
     protected $endDate;
 
-    // Konstruktor untuk menerima filter tanggal dari Controller
     public function __construct($startDate, $endDate)
     {
         $this->startDate = $startDate;
         $this->endDate = $endDate;
     }
     
-    // Header kolom di file Excel
     public function headings(): array
     {
         return [
@@ -28,23 +26,39 @@ class FinancialExport implements FromCollection, WithHeadings, ShouldAutoSize
             'TANGGAL',
             'KASIR',
             'TOTAL OMZET',
+            'TOTAL PENGELUARAN (MODAL)',
+            'ESTIMASI LABA',
         ];
     }
     
-    // Query untuk mengambil data dari database
     public function collection()
     {
-        // Menggunakan kolom 'tanggal' dan 'total_bayar' sesuai database kamu
         return Transaction::whereDate('tanggal', '>=', $this->startDate)
             ->whereDate('tanggal', '<=', $this->endDate)
-            ->with('user') // Memuat relasi Kasir
+            ->with(['user', 'details.product']) 
             ->get()
             ->map(function ($transaction) {
+                
+                $modalTransaksi = 0;
+                foreach($transaction->details as $detail) {
+                    if($detail->product) {
+                        // PERBAIKAN DISINI:
+                        // Menggunakan 'jumlah_beli' (sesuai database kamu) bukan 'qty'
+                        $jumlah = $detail->jumlah_beli ?? $detail->qty ?? 0; 
+                        
+                        $modalTransaksi += $jumlah * $detail->product->harga_beli;
+                    }
+                }
+
+                $labaTransaksi = $transaction->total_bayar - $modalTransaksi;
+
                 return [
                     $transaction->id,
                     \Carbon\Carbon::parse($transaction->tanggal)->format('Y-m-d H:i'),
-                    $transaction->user->name ?? 'N/A', // Nama kasir
+                    $transaction->user->name ?? 'N/A',
                     $transaction->total_bayar,
+                    $modalTransaksi, // Sekarang harusnya sudah muncul angka
+                    $labaTransaksi,
                 ];
             });
     }

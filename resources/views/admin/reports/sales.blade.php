@@ -76,7 +76,7 @@
                     <th class="px-6 py-4 font-bold text-center">Diskon</th>
                     <th class="px-6 py-4 font-bold">Laba Kotor</th>
                     <th class="px-6 py-4 font-bold">Laba Bersih</th>
-                    <th class="px-6 py-4 font-bold text-center">Aksi</th>
+                    <!-- <th class="px-6 py-4 font-bold text-center">Aksi</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -95,10 +95,10 @@
                     <td class="px-6 py-4 font-medium text-gray-900">Rp {{ number_format($trx->total_bayar, 0, ',', '.') }}</td>
                     <td class="px-6 py-4 text-center">0</td> <td class="px-6 py-4">Rp {{ number_format($trx->total_bayar, 0, ',', '.') }}</td>
                     <td class="px-6 py-4 text-green-600 font-bold">Rp {{ number_format($labaBersih, 0, ',', '.') }}</td>
-                    <td class="px-6 py-4 text-center flex justify-center gap-3">
+                    <!-- <td class="px-6 py-4 text-center flex justify-center gap-3">
                         <button class="text-gray-400 hover:text-blue-600"><i class="fa-solid fa-pen"></i></button>
                         <button class="text-gray-400 hover:text-red-600"><i class="fa-solid fa-trash"></i></button>
-                    </td>
+                    </td> -->
                 </tr>
                 @empty
                 <tr>

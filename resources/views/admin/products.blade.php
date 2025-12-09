@@ -34,7 +34,7 @@
                         <th class="px-6 py-4 font-bold">No</th>
                         <th class="px-6 py-4 font-bold">Kode</th>
                         <th class="px-6 py-4 font-bold">Nama</th>
-                        <th class="px-6 py-4 font-bold">Sell Price</th>
+                        <th class="px-6 py-4 font-bold">Harga jual</th>
                         <th class="px-6 py-4 font-bold text-center">Stok</th>
                         <th class="px-6 py-4 font-bold">Status</th>
                         <th class="px-6 py-4 font-bold text-center">Aksi</th>

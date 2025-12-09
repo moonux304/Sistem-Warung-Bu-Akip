@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h2 class="text-xl font-bold mb-6 text-gray-800">Category Performance</h2>
+<h2 class="text-xl font-bold mb-6 text-gray-800">Performana Kategori</h2>
 
 <div class="bg-white rounded-3xl shadow-lg p-8 min-h-[600px]">
     

@@ -6,45 +6,6 @@
 @section('content')
 <div class="space-y-8">
 
-    {{-- 1. BAGIAN ATAS: FILTER TANGGAL --}}
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-        <form action="{{ route('pemilik.laporan') }}" method="GET" class="flex flex-col md:flex-row items-end gap-4">
-            
-            {{-- Start Date --}}
-            <div class="w-full md:w-1/3">
-                <label class="block text-sm font-medium text-gray-500 mb-2">Dari Tanggal</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fa-regular fa-calendar text-gray-400"></i>
-                    </div>
-                    <input type="date" name="start_date" value="{{ $startDate }}" 
-                           class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition text-gray-700 bg-gray-50">
-                </div>
-            </div>
-
-            <div class="hidden md:block text-gray-400 pb-3"><i class="fa-solid fa-arrow-right"></i></div>
-
-            {{-- End Date --}}
-            <div class="w-full md:w-1/3">
-                <label class="block text-sm font-medium text-gray-500 mb-2">Sampai Tanggal</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fa-regular fa-calendar text-gray-400"></i>
-                    </div>
-                    <input type="date" name="end_date" value="{{ $endDate }}" 
-                           class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition text-gray-700 bg-gray-50">
-                </div>
-            </div>
-
-            {{-- Button Filter --}}
-            <div class="w-full md:w-auto">
-                <button type="submit" class="w-full bg-[#4a7c28] hover:bg-green-800 text-white font-bold py-3 px-8 rounded-xl transition shadow-md flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-filter"></i> Terapkan
-                </button>
-            </div>
-        </form>
-    </div>
-
     {{-- 2. BAGIAN TENGAH: SUMMARY CARDS (3 KOTAK BESAR) --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
@@ -84,6 +45,85 @@
         </div>
 
     </div>
+
+    {{-- 1. BAGIAN ATAS: FILTER TANGGAL --}}
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <form action="{{ route('pemilik.laporan') }}" method="GET" class="flex flex-col md:flex-row items-end gap-4">
+            
+            {{-- Start Date --}}
+            <div class="w-full md:w-1/3">
+                <label class="block text-sm font-medium text-gray-500 mb-2">Dari Tanggal</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-regular fa-calendar text-gray-400"></i>
+                    </div>
+                    <input type="date" name="start_date" value="{{ $startDate }}" 
+                           class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition text-gray-700 bg-gray-50">
+                </div>
+            </div>
+
+            <div class="hidden md:block text-gray-400 pb-3"><i class="fa-solid fa-arrow-right"></i></div>
+
+            {{-- End Date --}}
+            <div class="w-full md:w-1/3">
+                <label class="block text-sm font-medium text-gray-500 mb-2">Sampai Tanggal</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-regular fa-calendar text-gray-400"></i>
+                    </div>
+                    <input type="date" name="end_date" value="{{ $endDate }}" 
+                           class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition text-gray-700 bg-gray-50">
+                </div>
+            </div>
+
+            {{-- Button Filter --}}
+            <div class="w-full md:w-auto">
+                <button type="submit" class="w-full bg-[#4a7c28] hover:bg-green-800 text-white font-bold py-3 px-8 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-filter"></i> Terapkan
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- {{-- 2. BAGIAN TENGAH: SUMMARY CARDS (3 KOTAK BESAR) --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        {{-- CARD 1: TOTAL OMZET (PEMASUKAN) --}}
+        <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-l-green-500 flex items-center gap-4 hover:shadow-md transition">
+            <div class="p-4 bg-green-50 rounded-full text-green-600">
+                <i class="fa-solid fa-money-bill-wave text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-400">Total Omzet</p>
+                <h3 class="text-2xl font-bold text-gray-800">Rp {{ number_format($totalOmzet, 0, ',', '.') }}</h3>
+            </div>
+        </div>
+
+        {{-- CARD 2: TOTAL PENGELUARAN --}}
+        <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-l-red-500 flex items-center gap-4 hover:shadow-md transition">
+            <div class="p-4 bg-red-50 rounded-full text-red-600">
+                <i class="fa-solid fa-cart-shopping text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-400">Total Pengeluaran</p>
+                <h3 class="text-2xl font-bold text-gray-800">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</h3>
+            </div>
+        </div>
+
+        {{-- CARD 3: LABA BERSIH (SALDO) --}}
+        <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-l-blue-500 flex items-center gap-4 hover:shadow-md transition">
+            <div class="p-4 bg-blue-50 rounded-full text-blue-600">
+                <i class="fa-solid fa-wallet text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-400">Total Laba Bersih</p>
+                <h3 class="text-2xl font-bold {{ $totalLabaBersih >= 0 ? 'text-blue-600' : 'text-red-500' }}">
+                    Rp {{ number_format($totalLabaBersih, 0, ',', '.') }}
+                </h3>
+            </div>
+        </div>
+
+    </div> -->
 
     {{-- 3. BAGIAN BAWAH: TABEL RINCIAN TRANSAKSI --}}
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100 mt-6">
@@ -125,23 +165,25 @@
                         <th class="px-6 py-4 font-bold">Waktu</th>
                         <th class="px-6 py-4 font-bold">Barang Terjual</th>
                         <th class="px-6 py-4 font-bold text-right">Total (Omzet)</th>
+                        <th class="px-6 py-4 font-bold text-right">Total Pengeluaran</th>
                         <th class="px-6 py-4 font-bold text-right">Estimasi Laba</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($transactions as $index => $trx)
-                        {{-- Hitung Laba per Transaksi di View (Sederhana) --}}
-                        @php
-                            $modalTransaksi = 0;
-                            foreach($trx->details as $detail) {
-                                // Pastikan relasi product ada, kalau barang dihapus biar ga error
-                                if($detail->product) {
-                                    $modalTransaksi += $detail->product->harga_beli * $detail->jumlah_beli;
-                                }
+                    {{-- Hitung Laba per Transaksi --}}
+                    @php
+                        $modalTransaksi = 0;
+                        foreach($trx->details as $detail) {
+                            if($detail->product) {
+                                // PERBAIKAN: Menggunakan 'jumlah_beli' (sesuai database kamu)
+                                // Pakai null coalescing (??) biar aman kalau datanya kosong
+                                $jumlah = $detail->jumlah_beli ?? $detail->qty ?? 0;
+                                $modalTransaksi += $detail->product->harga_beli * $jumlah;
                             }
-                            $laba = $trx->total_bayar - $modalTransaksi;
-                        @endphp
-
+                        }
+                        $laba = $trx->total_bayar - $modalTransaksi;
+                    @endphp
                         <tr class="bg-white border-b hover:bg-gray-50 transition">
                             <td class="px-6 py-4">{{ $transactions->firstItem() + $index }}</td>
                             <td class="px-6 py-4">
@@ -161,6 +203,9 @@
                             </td>
                             <td class="px-6 py-4 text-right font-bold text-gray-700">
                                 Rp {{ number_format($trx->total_bayar, 0, ',', '.') }}
+                            </td>
+                            <td class="px-6 py-4 text-right font-bold text-red-600">
+                                Rp {{ number_format($modalTransaksi, 0, ',', '.') }}
                             </td>
                             <td class="px-6 py-4 text-right font-medium text-green-600">
                                 + Rp {{ number_format($laba, 0, ',', '.') }}

@@ -19,13 +19,13 @@
 
 <div class="bg-white rounded-3xl shadow-lg p-1 min-h-[80vh]">
     
-    <div class="p-6 pb-2">
+    <!-- <div class="p-6 pb-2">
         <h3 class="font-bold text-gray-700 mb-2">Filter</h3>
         <div class="border rounded-lg p-2 flex items-center justify-between bg-white w-full md:w-1/3">
             <span class="pl-2 text-sm text-gray-600">{{ date('d-m-Y') }}</span>
             <i class="fa-regular fa-calendar text-gray-400 mr-2"></i>
         </div>
-    </div>
+    </div> -->
 
     <div class="px-8 pb-8 pt-4">
         <div class="flex justify-between items-center mb-6">
@@ -47,12 +47,12 @@
                 <thead class="text-xs text-gray-800 font-bold uppercase bg-white border-b">
                     <tr>
                         <th class="px-6 py-4 text-center border-r">No</th>
-                        <th class="px-6 py-4 text-center border-r">Item Code</th>
-                        <th class="px-6 py-4 text-center border-r">Name</th>
-                        <th class="px-6 py-4 text-center border-r">Sell Price</th>
-                        <th class="px-6 py-4 text-center border-r">Stock</th>
+                        <th class="px-6 py-4 text-center border-r">Kode Barang</th>
+                        <th class="px-6 py-4 text-center border-r">Nama</th>
+                        <th class="px-6 py-4 text-center border-r">Harga Jual</th>
+                        <th class="px-6 py-4 text-center border-r">Stok</th>
                         <th class="px-6 py-4 text-center border-r">Status</th>
-                        <th class="px-6 py-4 text-center">Actions</th>
+                        <th class="px-6 py-4 text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
